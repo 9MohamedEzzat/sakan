@@ -1,0 +1,33 @@
+name: Deploy Sakan to Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild site from payload
+        run: |
+          cat payload/payload/c_00.txt payload/payload/c_01.txt payload/payload/c_02.txt payload/payload/c_03.txt payload/payload/c_04.txt payload/payload/c_05.txt payload/payload/c_06.txt payload/payload/d_07.txt payload/payload/c_08.txt payload/payload/c_09.txt payload/payload/d_10.txt | tr -d '\n' | base64 -d > site.tgz
+          echo "ee28200ef00c675da3bd94184010b82c7bc85f9ffa869274333a35fb02fce6ba  site.tgz" | sha256sum -c -
+          tar xzf site.tgz
+          sed -i 's#<base href="/">#<base href="/sakan/">#' site/index.html
+          grep -n 'base href' site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
