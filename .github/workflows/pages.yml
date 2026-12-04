@@ -20,8 +20,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Rebuild site from payload
         run: |
-          cat payload/payload/c_00.txt payload/payload/c_01.txt payload/payload/c_02.txt payload/payload/c_03.txt payload/payload/c_04.txt payload/payload/c_05.txt payload/payload/c_06.txt payload/payload/d_07.txt payload/payload/c_08.txt payload/payload/c_09.txt payload/payload/d_10.txt | tr -d '\n' | base64 -d > site.tgz
-          echo "ee28200ef00c675da3bd94184010b82c7bc85f9ffa869274333a35fb02fce6ba  site.tgz" | sha256sum -c -
+          cat p2/c_00.txt p2/c_01.txt p2/c_02.txt p2/c_03.txt p2/c_04.txt p2/c_05.txt p2/c_06.txt p2/d_07.txt p2/c_08.txt p2/c_09.txt p2/d_10.txt | tr -d '\n' | base64 -d > site.tgz
+          echo "aaca2ad675868497f7250ade7f0305436d4c45f14bdd478ba3df39d95b462b33  site.tgz" | sha256sum -c -
           tar xzf site.tgz
           sed -i 's#<base href="/">#<base href="/sakan/">#' site/index.html
           grep -n 'base href' site/index.html
