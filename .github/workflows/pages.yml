@@ -21,7 +21,7 @@ jobs:
       - name: Rebuild site from payload
         run: |
           cat p2/c_00.txt p2/c_01.txt p2/c_02.txt p2/c_03.txt p2/c_04.txt p2/c_05.txt p2/c_06.txt p2/d_07.txt p2/c_08.txt p2/c_09.txt p2/d_10.txt | tr -d '\n' | base64 -d > site.tgz
-          echo "aaca2ad675868497f7250ade7f0305436d4c45f14bdd478ba3df39d95b462b33  site.tgz" | sha256sum -c -
+          echo "ff00632967c6b075fdb9278e6b5e6e5a2fbd2987c058876e6090f6b486f7b3e2  site.tgz" | sha256sum -c -
           tar xzf site.tgz
           sed -i 's#<base href="/">#<base href="/sakan/">#' site/index.html
           grep -n 'base href' site/index.html
