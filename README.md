@@ -13,7 +13,7 @@ A Flutter marketplace app for Egyptian real estate: 35+ screens, Arabic-first RT
 ## What the full source includes
 - Flutter project with a repository layer for properties (swap the demo data for your API)
 - Home, listings, property details, search/filters, favorites, add-listing flow, services screens
-- Documentation: setup, structure, what works on demo data, what is a stub
+- DOCUMENTATION.md: setup, structure, what works on demo data, what is a stub
 - Partner logo strip uses neutral placeholders
 
 ## Get the full source ($19, one-time)
